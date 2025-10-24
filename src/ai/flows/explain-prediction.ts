@@ -17,7 +17,8 @@ const ExplainPredictionInputSchema = z.object({
 export type ExplainPredictionInput = z.infer<typeof ExplainPredictionInputSchema>;
 
 const ExplainPredictionOutputSchema = z.object({
-  explanation: z.string().describe('Explanation of why the AI made the prediction, including confidence score and relevant neural network details.'),
+  lesionName: z.string().describe('Simple name of the skin lesion.'),
+  description: z.string().describe('A simple 3-5 line description of the skin lesion.'),
 });
 export type ExplainPredictionOutput = z.infer<typeof ExplainPredictionOutputSchema>;
 
@@ -29,7 +30,7 @@ const prompt = ai.definePrompt({
   name: 'explainPredictionPrompt',
   input: {schema: ExplainPredictionInputSchema},
   output: {schema: ExplainPredictionOutputSchema},
-  prompt: `You are an AI expert explaining a skin cancer prediction to a user.\n\nGiven the AI predicted cancer type "{{cancerType}}" with confidence score {{confidence}}, explain why the AI might have made this prediction. Also include a brief explanation of Unet and Singlenet neural network architectures and why these are appropriate for this classification task. You should inform users of how AI makes predictions.\n\nThe explanation should be easy to understand for someone without a technical background. Be sure to mention the confidence score in the explanation.`,
+  prompt: `You are an AI expert explaining a skin cancer prediction to a user.\n\nGiven the AI predicted cancer type "{{cancerType}}", provide a simple name for the lesion and a simple 3-5 line description. The description should be easy to understand for someone without a technical background.`,
 });
 
 const explainPredictionFlow = ai.defineFlow(

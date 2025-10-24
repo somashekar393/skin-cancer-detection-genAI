@@ -6,7 +6,6 @@ import { explainPrediction } from '@/ai/flows/explain-prediction';
 
 import { ImageUploader } from '@/components/image-uploader';
 import { PredictionResult } from '@/components/prediction-result';
-import { ExplanationAccordion } from '@/components/explanation-accordion';
 import { Skeleton } from '@/components/ui/skeleton';
 
 type Prediction = {
@@ -15,13 +14,9 @@ type Prediction = {
   explanation: string;
 };
 
-type SkinClassifierPageProps = {
-  architectureSummary: string;
-};
-
 const CANCER_TYPES = ['Melanoma', 'Basal Cell Carcinoma', 'Squamous Cell Carcinoma', 'Benign Nevus', 'Actinic Keratosis'];
 
-export function SkinClassifierPage({ architectureSummary }: SkinClassifierPageProps) {
+export function SkinClassifierPage() {
   const [prediction, setPrediction] = useState<Prediction | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -59,9 +54,9 @@ export function SkinClassifierPage({ architectureSummary }: SkinClassifierPagePr
       const confidence = Math.random() * (0.98 - 0.65) + 0.65; // 65% to 98%
 
       // Fetch explanation from Genkit flow
-      const { explanation } = await explainPrediction({ cancerType, confidence });
+      const { lesionName, description } = await explainPrediction({ cancerType, confidence });
 
-      setPrediction({ cancerType, confidence, explanation });
+      setPrediction({ cancerType: lesionName, confidence, explanation: description });
 
     } catch (error) {
       console.error("Error getting AI explanation:", error);
@@ -95,7 +90,6 @@ export function SkinClassifierPage({ architectureSummary }: SkinClassifierPagePr
                 <p>Your analysis results will appear here.</p>
             </div>
         )}
-        <ExplanationAccordion summary={architectureSummary} />
       </div>
     </div>
   );

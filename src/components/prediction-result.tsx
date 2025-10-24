@@ -48,11 +48,11 @@ export function PredictionResult({ data }: PredictionResultProps) {
             <h3 className="text-sm font-medium">Prediction Confidence</h3>
             <span className="text-lg font-bold text-foreground">{confidencePercent}%</span>
           </div>
-          <Progress value={confidencePercent} className="h-3" indicatorClassName={getConfidenceColor(confidencePercent)} />
+          <Progress value={confidencePercent} indicatorClassName={getConfidenceColor(confidencePercent)} />
           <p className="text-xs text-muted-foreground">This score represents the AI's confidence in its prediction.</p>
         </div>
         <div className="space-y-2">
-            <h3 className="text-sm font-medium">AI Explanation</h3>
+            <h3 className="text-sm font-medium">Description</h3>
             <div className="p-4 bg-background rounded-md border text-sm text-muted-foreground whitespace-pre-wrap">
                 {data.explanation}
             </div>
